@@ -11,6 +11,6 @@ This repository is public on purpose: Adyen fetches the metadata without a login
 
 - Keep only this metadata file and this README here. Nothing else goes into this public repository.
 - Do not rename the file or the branch, or the URL Adyen uses breaks.
-- When the Google signing certificate is rotated (current one valid until February 2031), download the new metadata from the Google Admin console (Apps > Web and mobile apps > the Adyen SAML app), replace the file and commit.
+- When the Google signing certificate is rotated (current one and this file valid until 8 February 2031), download the new metadata from the Google Admin console (Apps > Web and mobile apps > the Adyen SAML app), replace the file and commit.
 
 Owner: Platform & Data.
