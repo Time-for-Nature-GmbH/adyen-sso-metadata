@@ -29,7 +29,7 @@ There is no test suite and no CI. The check above is the test. Also check a new 
 - `validUntil` is in the future.
 - The file holds only the public `X509Certificate`, no private key.
 
-If anything differs from the old file, say why in the pull request. Also confirm that only `GoogleIDPMetadata.xml` changed (`git status`, `git diff`).
+If anything differs from the old file, say why in the pull request. For a certificate rotation, also confirm that only `GoogleIDPMetadata.xml` changed (`git status`, `git diff`).
 
 ## Making a change
 
@@ -41,7 +41,7 @@ Most changes are a certificate rotation. `README.md` says where to download the 
 4. Run the check and the by-eye list above.
 5. Commit, push the branch, open a pull request with `gh pr create`.
 
-Never push to `main`, never merge, never force-push. Platform & Data reviews and merges.
+Never push to `main` and never force-push. A change reaches `main` only through a pull request, and the person you work with puts it live: when they say "Put it live" (or "merge it"), first read the pull request's state on GitHub, then make sure the tests pass. There is no CI here, so the tests are the local check: the XML check and the by-eye list under "Test" pass, and for a certificate rotation only `GoogleIDPMetadata.xml` changed. Then run `gh pr merge <n> --squash --delete-branch`. An independent review of the diff (`/code-review`, or a fresh subagent) is optional: run one when a change is risky. Never bypass a ruleset, never use `--admin`. If something is wrong after a merge, fix it in a new pull request or revert the merge commit in a pull request. This repository is public, so pull request text and comments must hold nothing internal.
 
 After merge: `.github/workflows` does not exist, so nothing is built or deployed. The merged file on `main` is what the raw URL serves to Adyen. Treat every merge as a production change to the company's Adyen login. After a certificate rotation, a person from Platform & Data checks in Adyen's Customer Area that SSO still works; the files do not show whether Adyen reads the file continuously or only on import.
 
