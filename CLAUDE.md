@@ -29,7 +29,7 @@ There is no test suite and no CI. The check above is the test. Also check a new 
 - `validUntil` is in the future.
 - The file holds only the public `X509Certificate`, no private key.
 
-If anything differs from the old file, say why in the pull request. Also confirm that only `GoogleIDPMetadata.xml` changed (`git status`, `git diff`).
+If anything differs from the old file, say why in the pull request. For a certificate rotation, also confirm that only `GoogleIDPMetadata.xml` changed (`git status`, `git diff`).
 
 ## Making a change
 
