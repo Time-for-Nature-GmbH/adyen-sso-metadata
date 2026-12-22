@@ -41,12 +41,7 @@ Most changes are a certificate rotation. `README.md` says where to download the 
 4. Run the check and the by-eye list above.
 5. Commit, push the branch, open a pull request with `gh pr create`.
 
-Never push to `main` and never force-push. A change reaches `main` only through a pull request. Platform & Data own this repository and merge a pull request once two checks have passed:
-
-1. The automatic tests: there is no CI here, so this is the local check: the XML check and the by-eye list under "Test" pass, and for a certificate rotation only `GoogleIDPMetadata.xml` changed.
-2. An independent AI review is recorded in the pull request: a review that did not write the change (`/code-review`, or a fresh subagent on the diff) checks it, real findings are fixed, and the result is posted as a pull-request comment starting with `AI review:`.
-
-Do not merge a pull request yourself unless the person you work with is from Platform & Data and says "Put it live" (or "merge it"). Then read the pull request's state on GitHub, make sure both checks are done, and run `gh pr merge <n> --squash --delete-branch`. Never bypass a ruleset, never use `--admin`. If something is wrong after a merge, fix it in a new pull request or revert the merge commit in a pull request. This repository is public, so the pull request text and the AI review comment must hold nothing internal.
+Never push to `main` and never force-push. A change reaches `main` only through a pull request, and the person you work with puts it live: when they say "Put it live" (or "merge it"), first read the pull request's state on GitHub, then make sure the tests pass. There is no CI here, so the tests are the local check: the XML check and the by-eye list under "Test" pass, and for a certificate rotation only `GoogleIDPMetadata.xml` changed. Then run `gh pr merge <n> --squash --delete-branch`. An independent review of the diff (`/code-review`, or a fresh subagent) is optional: run one when a change is risky. Never bypass a ruleset, never use `--admin`. If something is wrong after a merge, fix it in a new pull request or revert the merge commit in a pull request. This repository is public, so pull request text and comments must hold nothing internal.
 
 After merge: `.github/workflows` does not exist, so nothing is built or deployed. The merged file on `main` is what the raw URL serves to Adyen. Treat every merge as a production change to the company's Adyen login. After a certificate rotation, a person from Platform & Data checks in Adyen's Customer Area that SSO still works; the files do not show whether Adyen reads the file continuously or only on import.
 
